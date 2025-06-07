@@ -6,20 +6,32 @@ class CommentsController < ApplicationController
     @comment.user = Current.user
 
     if @comment.save
-      redirect_to @post, notice: "Comment was successfully added."
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("comments", partial: "comments/comments", locals: { post: @post }) }
+        format.html { redirect_to @post, notice: "Comment was successfully added." }
+      end
     else
-      redirect_to @post, alert: "Error adding comment."
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("comments", partial: "comments/comments", locals: { post: @post }) }
+        format.html { redirect_to @post, alert: "Error adding comment." }
+      end
     end
   end
 
   def destroy
     @comment = @post.comments.find(params[:id])
-    
+
     if @comment.user == Current.user
       @comment.destroy
-      redirect_to @post, notice: "Comment was deleted."
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("comments", partial: "comments/comments", locals: { post: @post }) }
+        format.html { redirect_to @post, notice: "Comment was deleted." }
+      end
     else
-      redirect_to @post, alert: "Not authorized to delete this comment."
+      respond_to do |format|
+        format.turbo_stream { head :forbidden }
+        format.html { redirect_to @post, alert: "Not authorized to delete this comment." }
+      end
     end
   end
 
