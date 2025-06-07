@@ -7,12 +7,10 @@ class CommentsController < ApplicationController
 
     if @comment.save
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.replace("comments", partial: "comments/comments", locals: { post: @post }) }
         format.html { redirect_to @post, notice: "Comment was successfully added." }
       end
     else
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.replace("comments", partial: "comments/comments", locals: { post: @post }) }
         format.html { redirect_to @post, alert: "Error adding comment." }
       end
     end
@@ -24,12 +22,10 @@ class CommentsController < ApplicationController
     if @comment.user == Current.user
       @comment.destroy
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.replace("comments", partial: "comments/comments", locals: { post: @post }) }
         format.html { redirect_to @post, notice: "Comment was deleted." }
       end
     else
       respond_to do |format|
-        format.turbo_stream { head :forbidden }
         format.html { redirect_to @post, alert: "Not authorized to delete this comment." }
       end
     end
