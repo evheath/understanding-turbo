@@ -1,12 +1,7 @@
-<% content_for :title, "Editing post" %>
-
-<h1>Editing post</h1>
-
-<%= render "form", post: @post %>
-
-<br>
-
-<div>
-  <%= link_to "Show this post", @post %> |
-  <%= link_to "Back to posts", posts_path %>
-</div>
+<%= turbo_frame_tag "post_content" do %>
+  <h2>Editing post</h2>
+  
+  <%= render "form", post: @post %>
+  
+  <%= link_to "Cancel", @post, data: { turbo_frame: "post_content" } %>
+<% end %>
