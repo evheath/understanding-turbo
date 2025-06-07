@@ -9,6 +9,9 @@ class PostsController < ApplicationController
 
   # GET /posts/1 or /posts/1.json
   def show
+    puts "*" * 100
+    puts "user #{Current.user.id} is viewing post ##{@post.id}"
+    puts "*" * 100
   end
 
   # GET /posts/new
