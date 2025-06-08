@@ -1,0 +1,15 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @chat_room %>
+
+<p>
+  <%= link_to "Edit this chat room", edit_chat_room_path(@chat_room) %> |
+  <%= link_to "Back to chat rooms", chat_rooms_path %>
+</p>
+
+<div id="messages">
+  <h2>Messages</h2>
+  <%= render @chat_room.chat_messages %>
+</div>
+
+<%= link_to "New Message", new_chat_room_chat_message_path(@chat_room) %>
