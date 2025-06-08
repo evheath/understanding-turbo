@@ -9,15 +9,11 @@ class ChatMessagesController < ApplicationController
   def create
     @chat_message = @chat_room.chat_messages.new(chat_message_params)
     @chat_message.user = Current.user
+    @chat_message.save
 
     respond_to do |format|
-      if @chat_message.save
-        format.html { redirect_to @chat_room, notice: "Message was successfully created." }
-        format.json { render :show, status: :created, location: @chat_message }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @chat_message.errors, status: :unprocessable_entity }
-      end
+      format.html { redirect_to @chat_room, notice: "Message sent successfully." }
+      format.turbo_stream { render turbo_stream: turbo_stream.append("messages", @chat_message) }
     end
   end
 
